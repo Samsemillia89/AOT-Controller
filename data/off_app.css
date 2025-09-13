@@ -1,0 +1,382 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #222;
+    color: white;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10px;
+    padding-bottom: 70px;
+    /* Abstand zur festen Menüleiste */
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    padding: 5px 0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    /*border-top: 1px solid #444;*/
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.4rem;
+    /*border-top: 1px solid #444;*/
+    margin: 5px 0;
+    letter-spacing: 2px;
+}
+
+.angle-section,
+.pressure-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.gauge {
+    text-align: center;
+}
+
+.gauge img {
+    width: 140px;
+    height: auto;
+}
+
+.gauge-value {
+    font-size: 1.4rem;
+    color: #00aaff;
+}
+
+#pitchImg,
+#rollImg {
+    width: min(40vw, 280px);
+    /* bis zu 280px, oder 40% der Viewportbreite */
+    height: auto;
+    /* hält Seitenverhältnis */
+    aspect-ratio: 1 / 1;
+    /* sorgt für quadratisches Layout */
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tire-layout {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+    margin-top: 10px;
+}
+
+.tire-box {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 80px;
+}
+
+/* Nur die unteren beiden Reifenboxen (RL & RR) verschieben */
+.tire-layout .rear-left,
+.tire-layout .rear-right {
+    margin-top: 30px;
+}
+
+.tire-box strong {
+    font-size: 1.2rem;
+    color: #00aaff;
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+.battery-box {
+    background: #111;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.battery-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.battery-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* ← zentriert vertikal */
+    text-align: center;
+}
+
+.battery-left img {
+    width: 60px;
+    height: auto;
+}
+
+.voltage {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #00aaff;
+    margin-top: 10px;
+}
+
+.battery-right {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.indicator-box {
+    flex: 1;
+    background: #222;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+}
+
+.gauge-img {
+    width: 100%;
+    max-height: 40px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.current-meter {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #00aaff;
+}
+
+.battery-metrics {
+    flex: 2;
+    background: #222;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.highlight {
+    color: #00aaff;
+}
+
+.unit {
+    color: white;
+}
+
+/* Karte */
+.light-card {
+    background: #111;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+
+.light-title {
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 6px;
+}
+
+/* Grid für mehrere Buttons in der Karte */
+.light-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(90px, 1fr));
+    /* 3 pro Zeile */
+    gap: 14px;
+}
+
+/* einzelner Button-Block */
+.light-item {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.light-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.light-icon {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 2px #000);
+}
+
+.light-name {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.light-state {
+    margin-top: 2px;
+    font-size: 0.85rem;
+    color: #00aaff;
+}
+
+/* Responsiv: bei schmalen Screens 2 pro Zeile */
+@media (max-width: 480px) {
+    .light-items {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+    }
+}
+
+/* Kopfzeile der Card als Toggle */
+.card-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 10px 0;
+    font: inherit;
+    cursor: pointer;
+    border-bottom: 1px solid #333;
+}
+
+/* Pfeil-Icon dreht sich beim Einklappen */
+.card-toggle .chev {
+    transition: transform .25s ease;
+}
+
+.light-card.collapsed .card-toggle .chev {
+    transform: rotate(-90deg);
+}
+
+.light-body {
+    overflow: hidden;
+    max-height: 0;
+    /* Startwert; JS setzt es passend */
+    transition: max-height .3s ease;
+}
+
+.light-card.collapsed .light-body {
+    max-height: 0;
+}
+
+.card-toggle[aria-expanded="true"] .chev {
+    transform: rotate(180deg);
+}
+
+/* Optional: etwas Innenabstand oberhalb der Items */
+.light-items {
+    padding-top: 10px;
+}
+
+
+/*Menu*/
+
+.bottom-menu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 60px;
+    background: #111;
+    padding: 5px 0;
+    z-index: 1000;
+    border-top: 1px solid #333;
+    border-radius: 12px;
+}
+
+/* Gemeinsame Button-Stile */
+.icon-btn {
+    flex: 1;
+    /* verteilt alle gleichmäßig */
+    text-align: center;
+    border: none;
+    background: none;
+    height: 100%;
+    padding: 5px;
+    cursor: pointer;
+}
+
+/* Optional unterschiedliche Größen */
+.icon-btn-normal img {
+    width: 85px;
+    height: auto;
+}
+
+.icon-btn-small img {
+    width: 50px;
+    height: auto;
+}
+
+:root {
+    --bg: #10131A;
+    --card: #151A21;
+    --border: #212936;
+    --text: #E6EDF3;
+    --accent: #4CC9F0;
+}
+
+/* nur Farben, kein Layout-Tweak: */
+body {
+    background: var(--bg) !important;
+}
+
+.card,
+.tcard {
+    background: var(--card) !important;
+    border-color: var(--border) !important;
+}
+
+/* Akzentfarbe kommt vom ESP32 (CSS-Var --accent). Diese Regel färbt alle Einheiten. */
+.unit.accent { color: var(--accent) !important; }
+
+/* Werte bleiben neutral/hell (weiße Texte) */
+#pitchValNum, #rollValNum,
+#mainV, #auxV,
+#flP, #frP, #rlP, #rrP,
+#flV, #frV, #rlV, #rrV { color: var(--text) !important; }
+
+/* Falls die Einheit hinter Main/Aux als separates <span class="unit">V</span> steht: */
+#mainV + .unit, #auxV + .unit { color: var(--accent) !important; }

@@ -1,0 +1,275 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="jquery-3.3.1.min.js"></script>
+  <link rel="stylesheet" href="off_app.css" />
+  <script defer src="off_app.js"></script>
+  <title>Offroad Status Dashboard</title>
+</head>
+
+<body>
+  <div class="container">
+    <!-- <div class="header">
+      <div id="date">02.08.2025</div>
+      <div id="time">16:35</div>
+    </div>-->
+
+    <!-- PAGE: ANGLE + TIRE -->
+    <div id="statusPage" class="page active">
+      <h1>ANGLE METER</h1>
+      <div class="angle-section">
+        <div class="gauge">
+          <div>PITCHING</div>
+          <img id="pitchImg" src="images/pitch/PITCH_36.png" alt="Pitch">
+          <div class="value">
+            <span id="pitchValNum">0</span><span id="pitchValUnit" class="unit accent">°</span>
+          </div>
+        </div>
+        <div class="gauge">
+          <div>ROLLING</div>
+          <img id="rollImg" src="images/roll/ROLL_17.png" alt="Roll">
+          <div class="value">
+            <span id="rollValNum">0</span><span id="rollValUnit" class="unit accent">°</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">TIRE PRESSURE</div>
+      <div class="tire-layout">
+        <!-- Oben links + oben rechts -->
+        <div class="tire-box"> <!-- FL -->
+          <b><span id="flP">--</span> <span id="flPU" class="unit accent">bar</span></b>
+          <b><span id="flT">--</span><span class="unit accent">°</span><span id="flTU" class="unit accent">C</span></b>
+          <b><span id="flV">--</span><span class="unit accent">V</span></b>
+        </div>
+        <div></div>
+        <div class="tire-box"> <!-- FR -->
+          <b><span id="frP">--</span> <span id="frPU" class="unit accent">bar</span></b>
+          <b><span id="frT">--</span><span class="unit accent">°</span><span id="frTU" class="unit accent">C</span></b>
+          <b><span id="frV">--</span><span class="unit accent">V</span></b>
+        </div>
+
+        <!-- Mitte Bild -->
+        <div class="tire-box"> <!-- RL -->
+          <b><span id="rlP">--</span> <span id="rlPU" class="unit accent">bar</span></b>
+          <b><span id="rlT">--</span><span class="unit accent">°</span><span id="rlTU" class="unit accent">C</span></b>
+          <b><span id="rlV">--</span><span class="unit accent">V</span></b>
+        </div>
+        <div><img src="TPI.png" style="height: 250px; margin-top: -120px;"></div>
+        <div class="tire-box"> <!-- RR -->
+          <b><span id="rrP">--</span> <span id="rrPU" class="unit accent">bar</span></b>
+          <b><span id="rrT">--</span><span class="unit accent">°</span><span id="rrTU" class="unit accent">C</span></b>
+          <b><span id="rrV">--</span><span class="unit accent">V</span></b>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE: BATTERY -->
+    <div id="batteryPage" class="page">
+      <h2>MAIN BATTERY</h2>
+      <div class="battery-box">
+        <div class="battery-grid">
+          <!-- Linke Spalte -->
+          <div class="battery-left">
+            <img src="images/batterie/BAT_02.png" alt="Battery Icon">
+            <div class="voltage">13,7 <span class="unit">V</span></div>
+          </div>
+
+          <!-- Rechte Spalte -->
+          <div class="battery-right">
+            <!-- Box 1: Indikator + Ampere -->
+            <div class="indicator-box">
+              <img src="images/ampere/AMP_09.png" alt="Gauge" class="gauge-img">
+              <div class="current-meter">15,2 <span class="unit">A</span></div>
+            </div>
+            <!-- Box 2: Battery-Metrics -->
+            <div class="battery-metrics">
+              Capacity Remaining: <span class="highlight">5 Ah</span><br>
+              Power Flow: <span class="highlight">-312 W</span><br>
+              Runtime Left: <span class="highlight">2.5 h</span><br>
+              State of Charge: <span class="highlight">65 %</span><br>
+              Charging Cycles: <span class="highlight">15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2>AUX BATTERY</h2>
+      <div class="battery-box">
+        <div class="battery-grid">
+          <!-- Linke Spalte -->
+          <div class="battery-left">
+            <img src="images/batterie/BAT_04.png" alt="Battery Icon">
+            <div class="voltage">13,7 <span class="unit">V</span></div>
+          </div>
+
+          <!-- Rechte Spalte -->
+          <div class="battery-right">
+            <!-- Box 1: Indikator + Ampere -->
+            <div class="indicator-box">
+              <img src="images/ampere/AMP_22.png" alt="Gauge" class="gauge-img">
+              <div class="current-meter">15,2 <span class="unit">A</span></div>
+            </div>
+            <!-- Box 2: Battery-Metrics -->
+            <div class="battery-metrics">
+              Capacity Remaining: <span class="highlight">10 Ah</span><br>
+              Power Flow: <span class="highlight">150 W</span><br>
+              Runtime Left: <span class="highlight">8.5 h</span><br>
+              State of Charge: <span class="highlight">98 %</span><br>
+              Charging Cycles: <span class="highlight">10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="relayPage" class="page">
+      <h1>LIGHTS</h1>
+
+      <!-- CARD: CAR LIGHT -->
+      <div class="light-card" data-card="car">
+        <button class="card-toggle" aria-expanded="true">
+          <span>Car light</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="light-body">
+          <div class="light-items">
+            <!-- Front Right -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="front_right" data-img-on="images/buttons/rooflight_on.png"
+                data-img-off="images/buttons/rooflight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/rooflight_off.png" alt="Front Right" class="light-icon">
+              </button>
+              <div class="light-name">Front Right</div>
+              <div class="light-state" id="state-front_right">AUS</div>
+            </div>
+
+            <!-- Front Left -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="front_left" data-img-on="images/buttons/rooflight_on.png"
+                data-img-off="images/buttons/rooflight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/rooflight_off.png" alt="Front Left" class="light-icon">
+              </button>
+              <div class="light-name">Front Left</div>
+              <div class="light-state" id="state-front_left">AUS</div>
+            </div>
+
+            <!-- Flood Light -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="flood_light" data-img-on="images/buttons/floodlight_on.png"
+                data-img-off="images/buttons/floodlight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/floodlight_off.png" alt="Flood Light" class="light-icon">
+              </button>
+              <div class="light-name">Flood Light</div>
+              <div class="light-state" id="state-flood_light">AUS</div>
+            </div>
+
+            <!-- Spot Light -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="spot_light" data-img-on="images/buttons/spotlight_on.png"
+                data-img-off="images/buttons/spotlight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/spotlight_off.png" alt="Spot Light" class="light-icon">
+              </button>
+              <div class="light-name">Spot Light</div>
+              <div class="light-state" id="state-spot_light">AUS</div>
+            </div>
+
+            <!-- Rear Right -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="rear_right" data-img-on="images/buttons/rooflight_on.png"
+                data-img-off="images/buttons/rooflight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/rooflight_off.png" alt="rear Right" class="light-icon">
+              </button>
+              <div class="light-name">Rear Right</div>
+              <div class="light-state" id="state-rear_right">AUS</div>
+            </div>
+
+            <!-- Rear Left -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="rear_left" data-img-on="images/buttons/rooflight_on.png"
+                data-img-off="images/buttons/rooflight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/rooflight_off.png" alt="rear Left" class="light-icon">
+              </button>
+              <div class="light-name">Rear Left</div>
+              <div class="light-state" id="state-rear_left">AUS</div>
+            </div>
+
+            <!-- Tail Light -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="tail_light" data-img-on="images/buttons/rooflight_on.png"
+                data-img-off="images/buttons/rooflight_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/rooflight_off.png" alt="tail Light" class="light-icon">
+              </button>
+              <div class="light-name">Rear Left</div>
+              <div class="light-state" id="state-tail_light">AUS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: ACCESSORY LIGHT -->
+      <div class="light-card" data-card="accessory">
+        <button class="card-toggle" aria-expanded="true">
+          <span>Accessory light</span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="light-body">
+          <div class="light-items">
+            <!-- Zelt -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="tent" data-img-on="images/buttons/flood_on.png"
+                data-img-off="images/buttons/flood_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/light_off.png" alt="Tent" class="light-icon">
+              </button>
+              <div class="light-name">Zelt</div>
+              <div class="light-state" id="state-tent">AUS</div>
+            </div>
+
+            <!-- Markise -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="awning" data-img-on="images/buttons/flood_on.png"
+                data-img-off="images/buttons/flood_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/light_off.png" alt="Awning" class="light-icon">
+              </button>
+              <div class="light-name">Markise</div>
+              <div class="light-state" id="state-awning">AUS</div>
+            </div>
+
+            <!-- Heck Licht -->
+            <div class="light-item">
+              <button class="light-toggle" data-key="rear_work" data-img-on="images/buttons/flood_on.png"
+                data-img-off="images/buttons/flood_off.png" onclick="toggleLight(this)">
+                <img src="images/buttons/light_off.png" alt="Rear Work" class="light-icon">
+              </button>
+              <div class="light-name">Heck Licht</div>
+              <div class="light-state" id="state-rear_work">AUS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="bottom-menu">
+      <button class="icon-btn icon-btn-normal" onclick="switchPage('statusPage')">
+        <img id="icon-status" src="images/menu/MBL.png" alt="Status">
+      </button>
+      <button class="icon-btn icon-btn-normal" onclick="switchPage('batteryPage')">
+        <img id="icon-battery" src="images/menu/BBB.png" alt="Battery">
+      </button>
+      <button class="icon-btn icon-btn-normal" onclick="switchPage('relayPage')">
+        <img id="icon-relay" src="images/menu/LBB.png" alt="Relay">
+      </button>
+      <button class="icon-btn icon-btn-small" onclick="switchPage('settingsPage')">
+        <img id="icon-settings" src="images/menu/SBB.png" alt="Settings">
+      </button>
+    </div>
+
+
+</body>
+
+</html>
